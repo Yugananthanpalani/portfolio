@@ -164,7 +164,7 @@ export default function CommandPalette() {
   return (
     <>
       {/* Tiny launcher overlay hint */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white/90 border border-zinc-200 rounded-full px-4 py-2 text-xs font-mono text-zinc-500 flex items-center gap-2 shadow-xl backdrop-blur-md pointer-events-auto whitespace-nowrap">
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white/90 border border-zinc-200 rounded-full px-4 py-2 text-xs font-mono text-zinc-500 hidden md:flex items-center gap-2 shadow-xl backdrop-blur-md pointer-events-auto whitespace-nowrap">
         <span className="w-2 h-2 rounded-full bg-brand-yellow animate-pulse" />
         <span>Press <kbd className="bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded text-zinc-800 font-bold font-mono">⌘K</kbd> / <kbd className="bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded text-zinc-800 font-bold font-mono">Ctrl+K</kbd> to open Command Center</span>
       </div>
