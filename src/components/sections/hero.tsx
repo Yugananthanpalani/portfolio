@@ -73,7 +73,7 @@ export default function Hero({ onTerminalToggle }: HeroProps) {
             variants={itemVariants}
             className="text-zinc-400 text-sm md:text-base max-w-xl font-light leading-relaxed"
           >
-            Hi, I'm Yugananthan Palani. An elite software engineer and creative developer specialized in high-performance React engines, Node microservices, and smooth animations. I code at the intersection of Stripe's pixel perfection, Tesla's efficiency, and OpenAI's innovation.
+            Hi, I'm Yugananthan Palani. A full-stack software engineer and mobile developer specialized in building intelligent web platforms, AI-powered applications, and secure peer-to-peer mobile architectures. I code at the intersection of robust backend systems, on-device AI inference, and seamless offline-first experiences.
           </motion.p>
 
           {/* Action CTAs */}

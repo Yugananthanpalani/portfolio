@@ -28,28 +28,34 @@ export default function App() {
 
   const sections = ['hero', 'about', 'skills', 'projects', 'testimonials', 'contact'];
 
-  // Scroll spy to highlight active nav link
+  // Scroll spy to highlight active nav link using IntersectionObserver
   useEffect(() => {
     if (isLoading || is404) return;
 
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 200;
-      
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0,
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    sections.forEach((section) => {
+      const el = document.getElementById(section);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      observer.disconnect();
+    };
   }, [isLoading, is404]);
 
   const scrollToSection = (id: string) => {
@@ -145,23 +151,16 @@ export default function App() {
           </div>
 
           {/* Mobile hamburger menu toggle */}
-          <div className="md:hidden flex items-center gap-4">
-            <button
-              onClick={() => setIs404(true)}
-              className="text-red-500/80 hover:text-red-600 p-2 cursor-pointer"
-              title="Trigger 404 test page"
-            >
-              <ShieldAlert size={16} />
-            </button>
+          <div className="md:hidden flex items-center gap-2">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-zinc-500 hover:text-zinc-900 p-2 cursor-pointer"
+              className="text-zinc-500 hover:text-zinc-900 p-2 rounded-lg hover:bg-zinc-100/50 transition-colors cursor-pointer"
             >
               {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </nav>
-
+ 
         {/* Mobile menu navigation drawer */}
         <AnimatePresence>
           {isMobileMenuOpen && (
@@ -169,36 +168,43 @@ export default function App() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="md:hidden border-t border-zinc-100 bg-white pb-4 pt-3 overflow-hidden text-left"
+              transition={{ duration: 0.25, ease: 'easeInOut' }}
+              className="md:hidden border-t border-zinc-100 bg-white/95 backdrop-blur-md pb-6 pt-3 px-6 rounded-b-2xl overflow-hidden text-left"
             >
-              <div className="flex flex-col gap-4 text-sm font-sans font-medium capitalize text-zinc-500">
+              <div className="flex flex-col gap-3 text-sm font-sans font-medium capitalize">
                 {['about', 'skills', 'projects', 'contact'].map((item) => (
                   <button
                     key={item}
                     onClick={() => scrollToSection(item)}
-                    className="py-1 text-left cursor-pointer text-zinc-500 hover:text-zinc-900 transition-colors"
+                    className={`py-2 text-left cursor-pointer flex items-center justify-between border-b border-zinc-50/50 transition-colors ${
+                      activeSection === item ? 'text-brand-yellow font-extrabold' : 'text-zinc-500 hover:text-zinc-900'
+                    }`}
                   >
-                    {item}
+                    <span>{item}</span>
+                    {activeSection === item && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-yellow glow-yellow animate-pulse" />
+                    )}
                   </button>
                 ))}
                 
                 <div className="h-[1px] bg-zinc-100 my-2" />
-
-                <div className="flex items-center gap-3">
+ 
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
                   <button
                     onClick={toggleTerminalSection}
-                    className="flex-1 py-2 bg-zinc-50 border border-zinc-200 rounded text-center flex items-center justify-center gap-1.5 hover:border-brand-yellow text-zinc-500 hover:text-zinc-900 transition-all"
+                    className="flex-1 py-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center flex items-center justify-center gap-1.5 text-xs font-semibold text-zinc-700 hover:text-zinc-950 transition-all cursor-pointer"
                   >
-                    <TerminalIcon size={12} />
+                    <TerminalIcon size={14} className="text-brand-yellow" />
                     <span>Launch Terminal</span>
                   </button>
                   <a
                     href="https://ik.imagekit.io/ul4fxruo1/Yugananthan_Resume_SDE.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2 bg-brand-yellow hover:bg-yellow-500 text-black font-bold rounded text-center"
+                    className="flex-1 py-2.5 bg-brand-yellow hover:bg-yellow-500 text-black font-bold text-xs rounded-lg text-center flex items-center justify-center gap-1.5 hover:scale-[1.02] active:scale-[0.98] transition-transform"
                   >
-                    Download Resume CV
+                    <FileText size={14} />
+                    <span>Download CV</span>
                   </a>
                 </div>
               </div>

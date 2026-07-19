@@ -65,13 +65,13 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
           <div className="md:col-span-2 space-y-6 text-zinc-300 text-sm font-light leading-relaxed">
             <p>
-              My journey began 6+ years ago, crafting high-performance user interfaces and building modular APIs. Over time, I’ve refined my process to focus on developer experience, type safety, and fast render trees.
+              My journey is driven by engineering high-performance, real-world solutions across web, mobile, and AI ecosystems. I specialize in building robust platforms like <strong className="text-brand-yellow font-semibold">Billweave</strong> (a SaaS billing platform utilizing Stripe integration) and <strong className="text-brand-yellow font-semibold">HireConnect</strong> (a vendor/facilitator matchmaking portal), focusing on secure transactions, optimized database schemas, and seamless user onboarding.
             </p>
             <p>
-              I specialize in bridging the gap between design and engineering. By utilizing modern frameworks like React and Vite alongside design tokens, I build websites that load in milliseconds and feel incredibly alive through micro-animations.
+              I specialize in bridging the gap between interactive frontends and intelligent features. By leveraging React, Next.js, and modern APIs, I build applications that load instantly and respond dynamically. This is shown in projects like <strong className="text-brand-yellow font-semibold">Ezhuthu</strong> (an AI-powered personal notes application utilizing OpenAI APIs) and <strong className="text-brand-yellow font-semibold">Vivasayi AI</strong> (an offline farming diagnostic tool using localized AI models).
             </p>
             <p>
-              Whether it's configuring Kubernetes clusters, writing WebGL shaders, or optimizing Postgres queries, I aim for clean abstraction models and scalable foundations.
+              From building secure mobile systems like <strong className="text-brand-yellow font-semibold">Anuppalam</strong> (a peer-to-peer file sharing app utilizing Wi-Fi Direct protocols in Kotlin) to crafting interactive web platforms like <strong className="text-brand-yellow font-semibold">Webweave</strong> and <strong className="text-brand-yellow font-semibold">AI Assistant (Sara)</strong>, I focus on clean abstraction models, high availability, and premium micro-interactions.
             </p>
           </div>
 
@@ -79,11 +79,11 @@ export default function About() {
           <div className="glass-panel border border-white/10 rounded-xl p-6 flex flex-col justify-between space-y-4">
             <h3 className="text-white font-bold text-base border-b border-white/5 pb-2">Technical Core</h3>
             <ul className="space-y-2 text-xs font-mono text-zinc-400">
-              <li className="flex justify-between"><span className="text-zinc-500">Stack:</span> <span className="text-brand-yellow">TS, React, Go, Rust</span></li>
-              <li className="flex justify-between"><span className="text-zinc-500">Design:</span> <span className="text-white">Framer, Figma, CSS</span></li>
-              <li className="flex justify-between"><span className="text-zinc-500">API:</span> <span className="text-white">GraphQL, REST, gRPC</span></li>
-              <li className="flex justify-between"><span className="text-zinc-500">Ops:</span> <span className="text-brand-orange">Docker, AWS, Vercel</span></li>
-              <li className="flex justify-between"><span className="text-zinc-500">LeetCode:</span> <span className="text-white">Top 2.4% Rank</span></li>
+              <li className="flex justify-between"><span className="text-zinc-500">Stack:</span> <span className="text-brand-yellow">React, Next.js, TS, Kotlin, Python</span></li>
+              <li className="flex justify-between"><span className="text-zinc-500">Mobile:</span> <span className="text-white">Android SDK, React Native, PWA</span></li>
+              <li className="flex justify-between"><span className="text-zinc-500">AI / API:</span> <span className="text-white">OpenAI SDK, FastAPI, Stripe</span></li>
+              <li className="flex justify-between"><span className="text-zinc-500">Database:</span> <span className="text-brand-orange">Postgres, MongoDB, MySQL</span></li>
+              <li className="flex justify-between"><span className="text-zinc-500">Platform:</span> <span className="text-white">Vercel, Firebase, Wi-Fi Direct</span></li>
             </ul>
           </div>
         </div>

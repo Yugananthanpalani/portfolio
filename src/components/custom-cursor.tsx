@@ -13,11 +13,15 @@ export default function CustomCursor() {
     const mousePos = { x: 0, y: 0 };
     const dotPos = { x: 0, y: 0 };
     const outlinePos = { x: 0, y: 0 };
+    let animationId: number;
 
     const onMouseMove = (e: MouseEvent) => {
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
-      if (isHidden) setIsHidden(false);
+      setIsHidden(prev => {
+        if (prev) return false;
+        return prev;
+      });
     };
 
     const updatePosition = () => {
@@ -37,7 +41,7 @@ export default function CustomCursor() {
         outlineRef.current.style.transform = `translate3d(${outlinePos.x}px, ${outlinePos.y}px, 0) translate(-50%, -50%)`;
       }
 
-      requestAnimationFrame(updatePosition);
+      animationId = requestAnimationFrame(updatePosition);
     };
 
     const onMouseOver = (e: MouseEvent) => {
@@ -71,7 +75,7 @@ export default function CustomCursor() {
     document.addEventListener('mouseleave', onMouseLeave);
     document.addEventListener('mouseenter', onMouseEnter);
 
-    const animationId = requestAnimationFrame(updatePosition);
+    animationId = requestAnimationFrame(updatePosition);
 
     return () => {
       document.documentElement.classList.remove('custom-cursor-active');
@@ -81,25 +85,25 @@ export default function CustomCursor() {
       document.removeEventListener('mouseenter', onMouseEnter);
       cancelAnimationFrame(animationId);
     };
-  }, [isHidden]);
+  }, []);
 
   return (
     <>
       {/* Small instant dot */}
       <div
         ref={dotRef}
-        className={`fixed top-0 left-0 w-2 h-2 bg-brand-yellow rounded-full pointer-events-none z-50 transition-transform duration-200 ease-out will-change-transform ${
+        className={`fixed top-0 left-0 w-2 h-2 bg-brand-yellow pointer-events-none z-50 transition-transform duration-200 ease-out will-change-transform ${
           isHidden ? 'opacity-0 scale-0' : 'opacity-100'
-        } ${isHovered ? 'scale-50 bg-brand-orange' : 'scale-100'}`}
+        } ${isHovered ? 'scale-50' : 'scale-100'}`}
       />
-      {/* Smooth trailing glow ring */}
+      {/* Smooth trailing glow box */}
       <div
         ref={outlineRef}
-        className={`fixed top-0 left-0 rounded-full border pointer-events-none z-50 transition-all duration-300 ease-out will-change-transform ${
+        className={`fixed top-0 left-0 border pointer-events-none z-50 transition-all duration-300 ease-out will-change-transform ${
           isHidden ? 'opacity-0 scale-0' : 'opacity-100'
         } ${
           isHovered
-            ? 'w-16 h-16 bg-brand-yellow/10 border-brand-orange ring-4 ring-brand-orange/5 scale-100'
+            ? 'w-16 h-16 bg-brand-yellow/10 border-brand-yellow ring-4 ring-brand-yellow/20 scale-100'
             : 'w-8 h-8 border-brand-yellow/40 scale-100'
         }`}
       />
