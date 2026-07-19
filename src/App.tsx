@@ -133,7 +133,9 @@ export default function App() {
               <TerminalIcon size={14} />
             </button>
             <a
-              href="#"
+              href="https://ik.imagekit.io/ul4fxruo1/Yugananthan_Resume_SDE.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-3.5 py-1.5 rounded bg-brand-yellow hover:bg-yellow-500 text-black font-bold flex items-center gap-1 hover:scale-[1.02] active:scale-[0.98] transition-transform"
               title="Download modern PDF resume CV"
             >
@@ -191,7 +193,9 @@ export default function App() {
                     <span>Launch Terminal</span>
                   </button>
                   <a
-                    href="#"
+                    href="https://ik.imagekit.io/ul4fxruo1/Yugananthan_Resume_SDE.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex-1 py-2 bg-brand-yellow hover:bg-yellow-500 text-black font-bold rounded text-center"
                   >
                     Download Resume CV

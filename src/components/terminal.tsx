@@ -111,10 +111,21 @@ export default function Terminal() {
         );
         break;
       case 'resume':
+        window.open('https://ik.imagekit.io/ul4fxruo1/Yugananthan_Resume_SDE.pdf', '_blank');
         response = (
           <div className="text-zinc-300">
             <p className="text-green-600 font-semibold">✔ Resume compiled successfully.</p>
-            <p>Click the link in the header or in the resume section to download PDF.</p>
+            <p>
+              Opened resume in a new tab. If it did not open,{' '}
+              <a
+                href="https://ik.imagekit.io/ul4fxruo1/Yugananthan_Resume_SDE.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-yellow hover:underline font-bold"
+              >
+                click here to download PDF
+              </a>.
+            </p>
             <p>Current Status: Open to remote architecture contracts & senior staff positions.</p>
           </div>
         );

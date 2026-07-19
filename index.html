@@ -1,48 +1,105 @@
 <!doctype html>
 <html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yuga | Senior Full-Stack Architect & Creative Developer</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Portfolio of Yuga, a Senior Full-Stack Architect & Creative Developer. Exploring high-performance systems, advanced animations, and clean interactive software." />
-    <meta name="keywords" content="Software Engineer, Portfolio, Full-Stack Developer, Next.js, React, TypeScript, GSAP, Tailwind CSS, Web Development, Creative Developer" />
-    <meta name="author" content="Yuga" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Yuga | Senior Full-Stack Architect & Creative Developer" />
-    <meta property="og:description" content="Explore the interactive developer portfolio of Yuga. Delivering high-performance web systems and premium UI designs." />
-    <meta property="og:image" content="/og-image.png" />
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Yuga | Senior Full-Stack Architect & Creative Developer" />
-    <meta property="twitter:description" content="Explore the interactive developer portfolio of Yuga. Delivering high-performance web systems and premium UI designs." />
-    <meta property="twitter:image" content="/og-image.png" />
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <style>
-      /* Prevent initial background flash before tailwind loads */
-      html, body {
-        background-color: #050505;
-        color: #f3f4f6;
-        margin: 0;
-        padding: 0;
-        scrollbar-width: thin;
-        scrollbar-color: #facc15 #111;
-        overflow-x: hidden;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <!-- Responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Primary SEO -->
+  <title>Yuga | Full Stack Developer, AI Engineer & Software Architect</title>
+
+  <meta name="description"
+    content="Official portfolio of Yuga — Full Stack Developer, AI Engineer, Flutter Developer, and Software Architect specializing in high-performance web applications, modern UI/UX, cloud solutions, and scalable software." />
+
+  <meta name="keywords"
+    content="Yuga, Full Stack Developer, Software Engineer, AI Engineer, Flutter Developer, React Developer, Next.js Developer, TypeScript, Portfolio, Web Developer, Creative Developer" />
+
+  <meta name="author" content="Yuga" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://yugananthan.tech/" />
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#050505" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yuga Portfolio" />
+  <meta property="og:url" content="https://yugananthan.tech/" />
+  <meta property="og:title" content="Yuga | Full Stack Developer & AI Engineer" />
+  <meta property="og:description"
+    content="Explore Yuga's premium developer portfolio showcasing software engineering, AI projects, cloud applications, Flutter apps, and modern web experiences." />
+  <meta property="og:image" content="https://yugananthan.tech/og-image.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yuga | Full Stack Developer & AI Engineer" />
+  <meta name="twitter:description"
+    content="Official developer portfolio of Yuga showcasing AI, Flutter, React, Next.js, and full-stack development projects." />
+  <meta name="twitter:image" content="https://yugananthan.tech/og-image.png" />
+  <meta name="twitter:creator" content="@yourtwitter" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Performance -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Yuga",
+    "url":"https://yugananthan.tech",
+    "image":"https://yugananthan.tech/profile.png",
+    "jobTitle":"Full Stack Developer",
+    "description":"Full Stack Developer, AI Engineer, Flutter Developer and Software Architect.",
+    "sameAs":[
+      "https://github.com/Yugananthan",
+      "https://linkedin.com/in/yugananthan",
+      "https://twitter.com/yourusername"
+    ]
+  }
+  </script>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #050505;
+      color: #f9fafb;
+      overflow-x: hidden;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scrollbar-width: thin;
+      scrollbar-color: #FFD60A #101010;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
 </html>

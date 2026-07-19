@@ -84,7 +84,7 @@ export default function CommandPalette() {
       category: 'Resources',
       icon: FileText,
       action: () => {
-        window.open('#', '_blank');
+        window.open('https://ik.imagekit.io/ul4fxruo1/Yugananthan_Resume_SDE.pdf', '_blank');
       },
     },
     {
